@@ -1,0 +1,90 @@
+{
+  "_id": "65ba1ec1b6b3191a834f4207",
+  "id": "sayakpaul/coco-30-val-2014",
+  "author": "sayakpaul",
+  "sha": "abdde3200f533ddae5bed2438057f1f7ea2d5131",
+  "lastModified": "2024-02-05T07:13:16.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Card for \"coco-30-val-2014\"\n\t\n\nThis is 30k randomly sampled image-captioned pairs from the COCO 2014 val split. This is useful for image generation benchmarks (FID, CLIPScore, etc.).\nRefer to the gist to know how the dataset was created: https://gist.github.com/sayakpaul/0c4435a1df6eb6193f824f9198cabaa5. \n",
+  "downloads": 1959,
+  "likes": 14,
+  "cardData": {
+    "dataset_info": {
+      "features": [
+        {
+          "name": "image",
+          "dtype": "image"
+        },
+        {
+          "name": "caption",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "train",
+          "num_bytes": 4993980142,
+          "num_examples": 30000
+        }
+      ],
+      "download_size": 4898811398,
+      "dataset_size": 4993980142
+    }
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "data/train-00000-of-00010-45de7542ea7caa89.parquet"
+    },
+    {
+      "rfilename": "data/train-00001-of-00010-941dfd963f3fb7b1.parquet"
+    },
+    {
+      "rfilename": "data/train-00002-of-00010-584b44bfff9f3544.parquet"
+    },
+    {
+      "rfilename": "data/train-00003-of-00010-c4cd69058db78947.parquet"
+    },
+    {
+      "rfilename": "data/train-00004-of-00010-6ac76be6e02176fe.parquet"
+    },
+    {
+      "rfilename": "data/train-00005-of-00010-82089d811e0f58ee.parquet"
+    },
+    {
+      "rfilename": "data/train-00006-of-00010-d6594693b4c0e5cc.parquet"
+    },
+    {
+      "rfilename": "data/train-00007-of-00010-e2c13ff1928c455e.parquet"
+    },
+    {
+      "rfilename": "data/train-00008-of-00010-dbfd724640b186ec.parquet"
+    },
+    {
+      "rfilename": "data/train-00009-of-00010-06eda47bab140d03.parquet"
+    },
+    {
+      "rfilename": "ref_embs_coco_30k.npy"
+    }
+  ],
+  "createdAt": "2024-01-31T10:19:45.000Z",
+  "usedStorage": 15241887366
+}
