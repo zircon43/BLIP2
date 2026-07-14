@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blip2-bridgebench"
+version = "0.1.0"
+description = "Reproducible frozen BLIP-2 bridge compression and reconstruction experiments"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.2,<3", "numpy>=1.26,<3", "scipy>=1.11", "matplotlib>=3.8",
+  "Pillow>=10", "transformers==4.46.3", "safetensors==0.4.5", "pyarrow==19.0.1"
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.3.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,14 @@
+.runtime/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+data/raw/
+data/features/
+results/checkpoints/*.safetensors
+*.part
+*.payload
+*.tmp
+results/refinement/images/
+results/refinement/qformer.npy
+results/refinement/selected_bridge.safetensors
