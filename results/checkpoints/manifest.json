@@ -1,0 +1,434 @@
+[
+  {
+    "name": "pretrained_linear",
+    "file": "results/checkpoints/pretrained_linear.safetensors",
+    "sha256": "936571a2632fa314e388e59f4098392281a69c4fa7a5138ece513bdb7a2ec1f1",
+    "class": "LinearBridge",
+    "extra": {
+      "fit": "unchanged pretrained checkpoint"
+    }
+  },
+  {
+    "name": "train_mean",
+    "file": "results/checkpoints/train_mean.safetensors",
+    "sha256": "12c32cad1599f859cbd981d6911c7d61f5560193a8a620643c43d9c55a854d8b",
+    "class": "Constant",
+    "extra": {}
+  },
+  {
+    "name": "train_query_mean",
+    "file": "results/checkpoints/train_query_mean.safetensors",
+    "sha256": "42952136e03f7cba0a45250c75bd6f3384eb27c80c1e39b816e1db9abc161faa",
+    "class": "Constant",
+    "extra": {
+      "note": "position-specific diagnostic; not a position-agnostic shared bridge"
+    }
+  },
+  {
+    "name": "gelu_exact_teacher",
+    "file": "results/checkpoints/gelu_exact_teacher.safetensors",
+    "sha256": "fd6c85978d7908697fcd0e8968598553e77325ab38fc8ad663bb3c707d2391e3",
+    "class": "GELUBridge",
+    "extra": {
+      "width": 1536
+    }
+  },
+  {
+    "name": "glu_exact_teacher",
+    "file": "results/checkpoints/glu_exact_teacher.safetensors",
+    "sha256": "9b4b081c7e583a208c50a182662de36468beb000e4efdc2e50688f6f0eb46d73",
+    "class": "GLUBridge",
+    "extra": {
+      "width": 768
+    }
+  },
+  {
+    "name": "weight_svd_r16",
+    "file": "results/checkpoints/weight_svd_r16.safetensors",
+    "sha256": "1793611e8455101df91437b705d36ebe7cd5633b83bf6d61702f199f6a4278a7",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 16,
+      "fit": "pretrained weight SVD; no images"
+    }
+  },
+  {
+    "name": "weight_svd_r32",
+    "file": "results/checkpoints/weight_svd_r32.safetensors",
+    "sha256": "6a0491d96997637e605f7bd780a465942e0dfd33937682d2809d8a18a0f896ba",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 32,
+      "fit": "pretrained weight SVD; no images"
+    }
+  },
+  {
+    "name": "weight_svd_r64",
+    "file": "results/checkpoints/weight_svd_r64.safetensors",
+    "sha256": "c0f7632aa50cd8823c12d0aaaa93ec1a40e2e0a1c769130034eb22fd878dcd93",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 64,
+      "fit": "pretrained weight SVD; no images"
+    }
+  },
+  {
+    "name": "weight_svd_r128",
+    "file": "results/checkpoints/weight_svd_r128.safetensors",
+    "sha256": "316730cfd48a48a8050a6bb9f66b1c414b49fe016cbc2d20c5f4badf3feeffee",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 128,
+      "fit": "pretrained weight SVD; no images"
+    }
+  },
+  {
+    "name": "weight_svd_r256",
+    "file": "results/checkpoints/weight_svd_r256.safetensors",
+    "sha256": "597d97b7ba965b2850f83f10bc2e88b49cfd3f90b74b76a108b45aa6cc7f1c69",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 256,
+      "fit": "pretrained weight SVD; no images"
+    }
+  },
+  {
+    "name": "weight_svd_r384",
+    "file": "results/checkpoints/weight_svd_r384.safetensors",
+    "sha256": "e9b0c36ff12f02d86914a6c6395186be4150b3e96485efe1d9069cd6eaef20b4",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 384,
+      "fit": "pretrained weight SVD; no images"
+    }
+  },
+  {
+    "name": "weight_svd_r512",
+    "file": "results/checkpoints/weight_svd_r512.safetensors",
+    "sha256": "8136b38c1271d1d5649db90fd7c414af8cc2cdf039b90f2b6d0d114f0691cffa",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 512,
+      "fit": "pretrained weight SVD; no images"
+    }
+  },
+  {
+    "name": "weight_svd_r768",
+    "file": "results/checkpoints/weight_svd_r768.safetensors",
+    "sha256": "24c288de5a2a771da0a5afcf16a1b077d393cec6f91fe36eaa732c56c44eb42c",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 768,
+      "fit": "pretrained weight SVD; no images"
+    }
+  },
+  {
+    "name": "unscaled_orthogonal_r128",
+    "file": "results/checkpoints/unscaled_orthogonal_r128.safetensors",
+    "sha256": "8c2af987d0780a854db8ea904bfdc335a8e2d39da580a4cfb596c241904a48b3",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 128
+    }
+  },
+  {
+    "name": "calibrated_svd_r16",
+    "file": "results/checkpoints/calibrated_svd_r16.safetensors",
+    "sha256": "4dd0750c053a547f66f403b0e87990ac8d6497c3d0f9edd33c60621e75a3c8c8",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 16,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06
+    }
+  },
+  {
+    "name": "calibrated_svd_r32",
+    "file": "results/checkpoints/calibrated_svd_r32.safetensors",
+    "sha256": "7420a52c90c8448846e3f4ee0235d88a4b840fe92a55a8590b2ac08d58c559ba",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 32,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06
+    }
+  },
+  {
+    "name": "calibrated_svd_r64",
+    "file": "results/checkpoints/calibrated_svd_r64.safetensors",
+    "sha256": "a5e302bc9aab7a6fb4b2433a337c6ad24fbdc9960124502702074c46b6cfc769",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 64,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06
+    }
+  },
+  {
+    "name": "calibrated_svd_r128",
+    "file": "results/checkpoints/calibrated_svd_r128.safetensors",
+    "sha256": "ea6166c7864c60c591ce277643d950f692ae03c257db3690da6997ed7367ee14",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 128,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06
+    }
+  },
+  {
+    "name": "calibrated_svd_r256",
+    "file": "results/checkpoints/calibrated_svd_r256.safetensors",
+    "sha256": "a2db63b138b84a7b74f665567340748e96707f94e4d2606e99fdd37a4f12cb3b",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 256,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06
+    }
+  },
+  {
+    "name": "calibrated_svd_r384",
+    "file": "results/checkpoints/calibrated_svd_r384.safetensors",
+    "sha256": "f0aad4014c03daeda3c03ec6661920180f4dc1b5ec5228a34b1450762b68a5b7",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 384,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06
+    }
+  },
+  {
+    "name": "calibrated_svd_r512",
+    "file": "results/checkpoints/calibrated_svd_r512.safetensors",
+    "sha256": "93facf9613095763db9f5a75768a6cf0c4de9ec8f5b8455f8a06bb2e816a294f",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 512,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06
+    }
+  },
+  {
+    "name": "calibrated_svd_r768",
+    "file": "results/checkpoints/calibrated_svd_r768.safetensors",
+    "sha256": "d26d8c38b31a54cfde395b3d3fbed1594f35f0b4ec9b16b9973f91d772576d18",
+    "class": "OrthogonalBridge",
+    "extra": {
+      "rank": 768,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06
+    }
+  },
+  {
+    "name": "linear_ridge",
+    "file": "results/checkpoints/linear_ridge.safetensors",
+    "sha256": "edb0cec7f41021cf9c1903c56e5b1da5130bb473b94692c947b70242cbb158d1",
+    "class": "LinearBridge",
+    "extra": {
+      "regularization": 1e-06
+    }
+  },
+  {
+    "name": "linear_adam_s11",
+    "file": "results/checkpoints/linear_adam_s11.safetensors",
+    "sha256": "bf241332032a448f176d617e0cfe66b02b96a15dfa038a01cf0ab8232a715eea",
+    "class": "LinearBridge",
+    "extra": {
+      "architecture": "linear_adam",
+      "seed": 11,
+      "learning_rate": 0.003,
+      "best_epoch": 112,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "linear_adam_s29",
+    "file": "results/checkpoints/linear_adam_s29.safetensors",
+    "sha256": "d7d786706d7de21852e1470b9ff765123402b9f9f25f1548d178f658bebeb0d8",
+    "class": "LinearBridge",
+    "extra": {
+      "architecture": "linear_adam",
+      "seed": 29,
+      "learning_rate": 0.003,
+      "best_epoch": 114,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "linear_adam_s47",
+    "file": "results/checkpoints/linear_adam_s47.safetensors",
+    "sha256": "83b1bedd4f30622471bab7b740a53e85e49443ab2ced913ebf6e173e549c6ea8",
+    "class": "LinearBridge",
+    "extra": {
+      "architecture": "linear_adam",
+      "seed": 47,
+      "learning_rate": 0.003,
+      "best_epoch": 102,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "gelu_w256_s11",
+    "file": "results/checkpoints/gelu_w256_s11.safetensors",
+    "sha256": "fe1d9781675b55c02fd96cf6edaffeb7818d2312706fe0aa53b30ee805e7257a",
+    "class": "GELUBridge",
+    "extra": {
+      "architecture": "gelu_w256",
+      "seed": 11,
+      "learning_rate": 0.001,
+      "best_epoch": 145,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "gelu_w256_s29",
+    "file": "results/checkpoints/gelu_w256_s29.safetensors",
+    "sha256": "f1f21157ca8d54a75243fb525f06bb477f7caa82389231e28340c4c21a70ea74",
+    "class": "GELUBridge",
+    "extra": {
+      "architecture": "gelu_w256",
+      "seed": 29,
+      "learning_rate": 0.001,
+      "best_epoch": 147,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "gelu_w256_s47",
+    "file": "results/checkpoints/gelu_w256_s47.safetensors",
+    "sha256": "96239e6de3f8a33e9ff31fdd3c0da78f508d5dca179e4a19811511fe075ec6d3",
+    "class": "GELUBridge",
+    "extra": {
+      "architecture": "gelu_w256",
+      "seed": 47,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "glu_w256_s11",
+    "file": "results/checkpoints/glu_w256_s11.safetensors",
+    "sha256": "dbd49ce0e223e652267113d5ea5c87c861bab2829d88bdbc6f09fcc95e136465",
+    "class": "GLUBridge",
+    "extra": {
+      "architecture": "glu_w256",
+      "seed": 11,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "glu_w256_s29",
+    "file": "results/checkpoints/glu_w256_s29.safetensors",
+    "sha256": "8eaf2dc4ea42cddcf6e6836b8fe8ef3d9569ce7398a3453eb204c86aaeaafdb5",
+    "class": "GLUBridge",
+    "extra": {
+      "architecture": "glu_w256",
+      "seed": 29,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "glu_w256_s47",
+    "file": "results/checkpoints/glu_w256_s47.safetensors",
+    "sha256": "9cac92bcb5418041796abf3faa8b7d2d1b5cb74789240daefb3364e972f77f52",
+    "class": "GLUBridge",
+    "extra": {
+      "architecture": "glu_w256",
+      "seed": 47,
+      "learning_rate": 0.001,
+      "best_epoch": 148,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "gelu_w1024_s11",
+    "file": "results/checkpoints/gelu_w1024_s11.safetensors",
+    "sha256": "17a158470b4bfae0148fcd3df81e6690b1b94fb57d2ea6401f3f606064e618d2",
+    "class": "GELUBridge",
+    "extra": {
+      "architecture": "gelu_w1024",
+      "seed": 11,
+      "learning_rate": 0.001,
+      "best_epoch": 148,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "gelu_w1024_s29",
+    "file": "results/checkpoints/gelu_w1024_s29.safetensors",
+    "sha256": "546b8919c6436f53dab00d33cc27842bf695e7c247112e783a9c2d2cc1d0c59c",
+    "class": "GELUBridge",
+    "extra": {
+      "architecture": "gelu_w1024",
+      "seed": 29,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "gelu_w1024_s47",
+    "file": "results/checkpoints/gelu_w1024_s47.safetensors",
+    "sha256": "e09f30166334f34b5544c55839436d63acfa75f8fe2e079aa5b671ec5e1ecf77",
+    "class": "GELUBridge",
+    "extra": {
+      "architecture": "gelu_w1024",
+      "seed": 47,
+      "learning_rate": 0.001,
+      "best_epoch": 148,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "glu_w1024_s11",
+    "file": "results/checkpoints/glu_w1024_s11.safetensors",
+    "sha256": "7e2cf887eabd8b1097b2ce0149d7394a04b4acaf569dd1be2c343e33062d9183",
+    "class": "GLUBridge",
+    "extra": {
+      "architecture": "glu_w1024",
+      "seed": 11,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "glu_w1024_s29",
+    "file": "results/checkpoints/glu_w1024_s29.safetensors",
+    "sha256": "1abb1d8cf14d4160d49c16cf8f5aadce122d905bffe0575c75d8c511437ced63",
+    "class": "GLUBridge",
+    "extra": {
+      "architecture": "glu_w1024",
+      "seed": 29,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  },
+  {
+    "name": "glu_w1024_s47",
+    "file": "results/checkpoints/glu_w1024_s47.safetensors",
+    "sha256": "e5fa8995b00e8539d080b26cbc1d3af6f2fc36ff13320a7598e3271590285e28",
+    "class": "GLUBridge",
+    "extra": {
+      "architecture": "glu_w1024",
+      "seed": 47,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  }
+]

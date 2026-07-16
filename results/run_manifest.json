@@ -1,0 +1,31 @@
+{
+  "started_config_sha256": "8b0afe9b1ed36bb4ecb09c5769d2f5c771b16ac6abaa9c7fe8e056b6f424586a",
+  "config_path": "configs/course_project.json",
+  "feature_manifest_sha256": "ba0b0b31cb3b153ea4adc085fa28aa4415e0cc7e897228b3059ab3d0653a2ae8",
+  "torch": "2.15.0+cu132",
+  "python": "3.11.18",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "matmul_precision": "highest",
+  "deterministic_algorithms": true,
+  "svd": "float64; CUDA QR-based gesvd; factors stored in float32",
+  "cublas_workspace_config": ":4096:8",
+  "elapsed_seconds": 678.5054589659849,
+  "source_sha256": {
+    "src/bridgebench/training.py": "4f4c61a48973f69edf697f524e180bf5034290c9e5123ff1dd06ee698f469e1c",
+    "src/bridgebench/data.py": "38181bc4993116faae77a8b78ab2bc0212330ee98f72643ee4c4c4c5c65805a3",
+    "src/bridgebench/frozen.py": "d54d0dedd42e658005e5dc14d569d0fc4cca13884799ee0daf8980761492569b",
+    "src/bridgebench/__init__.py": "16caf8792800a1cf141ac786da45a1b3a7137399aa2ab84794bb405acd7c69b6",
+    "src/bridgebench/metrics.py": "cfbb4cdddee4b71a820bc7f33614b4f58ffc485c4a7975b33e3afa803029b7b9",
+    "src/bridgebench/bridges.py": "37e579a1dcf2a871f54b023284b0dc1839fbc74d7ecefcac2243cce29b5e6dc8",
+    "src/bridgebench/io.py": "ff93940d23ea845d9a7f09212a76b4cbcfadf11632dd39e627ee7c943a41089f",
+    "scripts/download_assets.py": "29f9b3dc2f87cc0c2abf5f1c4eab61c13ad46d0987d86c8359d833ee741016a5",
+    "scripts/python.sh": "def3147eeb1504d5018f1e1dbe5364b95f5023ba862a3474fab39c01763048a6",
+    "scripts/make_report.py": "c679b792891930e7d3fab335238bba46a31a589352f982c8017cb33452768542",
+    "scripts/verify_artifacts.py": "411f50287abdcfe4f4192d058715ada0ec64071b68ed862c2456fe4610605ed1",
+    "scripts/extract_features.py": "7d472171a18d74b9e1860fa5a9e4eaee3ba9d8a7b4b0dceb58b46ce60eefd664",
+    "scripts/reproduce.sh": "882a1d730e820312d104b2b8cacd5fce23d3fe569a7a14195404ae4ce92235bf",
+    "scripts/run_experiments.py": "5652543b707db0d1147193ea299c42e973123bbd9c94fa014f0241d85c74ccc6",
+    "configs/course_project.json": "8b0afe9b1ed36bb4ecb09c5769d2f5c771b16ac6abaa9c7fe8e056b6f424586a"
+  }
+}

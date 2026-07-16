@@ -1,0 +1,69 @@
+pretrained_linear: params=1,968,640 test cosine=1.000000 centered_NMSE=0.000000
+train_mean: params=2,560 test cosine=0.571632 centered_NMSE=2.763889
+train_query_mean: params=81,920 test cosine=0.851077 centered_NMSE=1.000000
+gelu_exact_teacher: params=5,115,904 test cosine=1.000000 centered_NMSE=0.000000
+glu_exact_teacher: params=3,149,824 test cosine=1.000000 centered_NMSE=0.000000
+weight_svd_r16: params=55,824 test cosine=0.750172 centered_NMSE=1.743680
+weight_svd_r32: params=109,088 test cosine=0.793423 centered_NMSE=1.452330
+weight_svd_r64: params=215,616 test cosine=0.852874 centered_NMSE=1.006817
+weight_svd_r128: params=428,672 test cosine=0.904081 centered_NMSE=0.673588
+weight_svd_r256: params=854,784 test cosine=0.949940 centered_NMSE=0.359793
+weight_svd_r384: params=1,280,896 test cosine=0.972813 centered_NMSE=0.198468
+weight_svd_r512: params=1,707,008 test cosine=0.987452 centered_NMSE=0.092572
+weight_svd_r768: params=2,559,232 test cosine=1.000000 centered_NMSE=0.000000
+unscaled_orthogonal_r128: params=428,672 test cosine=0.796356 centered_NMSE=1.581314
+calibrated_svd_r16: params=55,824 test cosine=0.876267 centered_NMSE=0.833224
+calibrated_svd_r32: params=109,088 test cosine=0.907606 centered_NMSE=0.629003
+calibrated_svd_r64: params=215,616 test cosine=0.932433 centered_NMSE=0.466560
+calibrated_svd_r128: params=428,672 test cosine=0.956451 centered_NMSE=0.305235
+calibrated_svd_r256: params=854,784 test cosine=0.977471 centered_NMSE=0.159627
+calibrated_svd_r384: params=1,280,896 test cosine=0.988136 centered_NMSE=0.084665
+calibrated_svd_r512: params=1,707,008 test cosine=0.994236 centered_NMSE=0.041267
+calibrated_svd_r768: params=2,555,903 test cosine=1.000000 centered_NMSE=0.000000
+linear_ridge: params=1,968,640 test cosine=1.000000 centered_NMSE=0.000000
+Training linear_adam, seed=11, lr=0.001
+Training linear_adam, seed=11, lr=0.003
+linear_adam_s11: params=1,968,640 test cosine=0.999964 centered_NMSE=0.000303
+Training linear_adam, seed=29, lr=0.001
+Training linear_adam, seed=29, lr=0.003
+linear_adam_s29: params=1,968,640 test cosine=0.999945 centered_NMSE=0.000463
+Training linear_adam, seed=47, lr=0.001
+Training linear_adam, seed=47, lr=0.003
+linear_adam_s47: params=1,968,640 test cosine=0.999937 centered_NMSE=0.000534
+Training gelu_w256, seed=11, lr=0.001
+Training gelu_w256, seed=11, lr=0.003
+gelu_w256_s11: params=854,784 test cosine=0.974415 centered_NMSE=0.183342
+Training gelu_w256, seed=29, lr=0.001
+Training gelu_w256, seed=29, lr=0.003
+gelu_w256_s29: params=854,784 test cosine=0.974331 centered_NMSE=0.184374
+Training gelu_w256, seed=47, lr=0.001
+Training gelu_w256, seed=47, lr=0.003
+gelu_w256_s47: params=854,784 test cosine=0.974570 centered_NMSE=0.182673
+Training glu_w256, seed=11, lr=0.001
+Training glu_w256, seed=11, lr=0.003
+glu_w256_s11: params=1,051,648 test cosine=0.976500 centered_NMSE=0.167584
+Training glu_w256, seed=29, lr=0.001
+Training glu_w256, seed=29, lr=0.003
+glu_w256_s29: params=1,051,648 test cosine=0.976475 centered_NMSE=0.167752
+Training glu_w256, seed=47, lr=0.001
+Training glu_w256, seed=47, lr=0.003
+glu_w256_s47: params=1,051,648 test cosine=0.976595 centered_NMSE=0.166787
+Training gelu_w1024, seed=11, lr=0.001
+Training gelu_w1024, seed=11, lr=0.003
+gelu_w1024_s11: params=3,411,456 test cosine=0.995795 centered_NMSE=0.033933
+Training gelu_w1024, seed=29, lr=0.001
+Training gelu_w1024, seed=29, lr=0.003
+gelu_w1024_s29: params=3,411,456 test cosine=0.995859 centered_NMSE=0.033389
+Training gelu_w1024, seed=47, lr=0.001
+Training gelu_w1024, seed=47, lr=0.003
+gelu_w1024_s47: params=3,411,456 test cosine=0.995862 centered_NMSE=0.033584
+Training glu_w1024, seed=11, lr=0.001
+Training glu_w1024, seed=11, lr=0.003
+glu_w1024_s11: params=4,198,912 test cosine=0.998447 centered_NMSE=0.013572
+Training glu_w1024, seed=29, lr=0.001
+Training glu_w1024, seed=29, lr=0.003
+glu_w1024_s29: params=4,198,912 test cosine=0.998477 centered_NMSE=0.013678
+Training glu_w1024, seed=47, lr=0.001
+Training glu_w1024, seed=47, lr=0.003
+glu_w1024_s47: params=4,198,912 test cosine=0.998490 centered_NMSE=0.013349
+Experiment complete

@@ -1,0 +1,1219 @@
+{
+  "config": {
+    "split_seed": 2026,
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "ranks": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      384,
+      512,
+      768
+    ],
+    "mlp_widths": [
+      256,
+      1024
+    ],
+    "epochs": 150,
+    "batch_size": 256,
+    "learning_rates": [
+      0.001,
+      0.003
+    ],
+    "weight_decay": 0.0001,
+    "patience": 30,
+    "ridge_regularization": [
+      1e-06,
+      0.0001,
+      0.01,
+      1.0
+    ],
+    "bootstrap_repetitions": 2000,
+    "fidelity": {
+      "minimum_cosine": 0.99,
+      "maximum_nmse": 0.01,
+      "maximum_centered_nmse": 0.04
+    },
+    "note": "Thresholds fixed before model evaluation. Centered metrics subtract each query position's training-image mean to isolate image-dependent information. Test outcomes do not influence selection; all ranks are also disclosed as exploratory results."
+  },
+  "runs": [
+    {
+      "name": "pretrained_linear",
+      "category": "oracle",
+      "parameters": 1968640,
+      "validation": {
+        "nmse": 0.0,
+        "centered_nmse": 0.0,
+        "cosine": 1.0,
+        "centered_cosine": 1.0
+      },
+      "test": {
+        "nmse": 0.0,
+        "centered_nmse": 0.0,
+        "cosine": 1.0,
+        "centered_cosine": 1.0,
+        "centered_nmse_ci95": [
+          0.0,
+          0.0
+        ],
+        "cosine_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "fit": "unchanged pretrained checkpoint"
+    },
+    {
+      "name": "train_mean",
+      "category": "negative_control",
+      "parameters": 2560,
+      "validation": {
+        "nmse": 0.671246695276823,
+        "centered_nmse": 2.8762881883167957,
+        "cosine": 0.5757227540016174,
+        "centered_cosine": -0.020525537431240082
+      },
+      "test": {
+        "nmse": 0.6760518006313536,
+        "centered_nmse": 2.763889387332522,
+        "cosine": 0.5716323256492615,
+        "centered_cosine": -0.0181797593832016,
+        "centered_nmse_ci95": [
+          2.502457471749889,
+          2.9906534282941384
+        ],
+        "cosine_ci95": [
+          0.5666212812066078,
+          0.57587850689888
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false
+    },
+    {
+      "name": "train_query_mean",
+      "category": "negative_control",
+      "parameters": 81920,
+      "validation": {
+        "nmse": 0.23337254521412779,
+        "centered_nmse": 1.0,
+        "cosine": 0.857943058013916,
+        "centered_cosine": 0.0
+      },
+      "test": {
+        "nmse": 0.24460161239803557,
+        "centered_nmse": 1.0,
+        "cosine": 0.8510773777961731,
+        "centered_cosine": 0.0,
+        "centered_nmse_ci95": [
+          1.0,
+          1.0
+        ],
+        "cosine_ci95": [
+          0.835746844112873,
+          0.8631370827555657
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "note": "position-specific diagnostic; not a position-agnostic shared bridge"
+    },
+    {
+      "name": "gelu_exact_teacher",
+      "category": "analytic_dense_control",
+      "parameters": 5115904,
+      "validation": {
+        "nmse": 1.225531886136894e-13,
+        "centered_nmse": 5.251397009928584e-13,
+        "cosine": 1.0,
+        "centered_cosine": 1.0
+      },
+      "test": {
+        "nmse": 1.2177666478309821e-13,
+        "centered_nmse": 4.978571628748438e-13,
+        "cosine": 1.0,
+        "centered_cosine": 1.0,
+        "centered_nmse_ci95": [
+          4.413827242205538e-13,
+          5.449077571240544e-13
+        ],
+        "cosine_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "width": 1536
+    },
+    {
+      "name": "glu_exact_teacher",
+      "category": "analytic_dense_control",
+      "parameters": 3149824,
+      "validation": {
+        "nmse": 0.0,
+        "centered_nmse": 0.0,
+        "cosine": 1.0,
+        "centered_cosine": 1.0
+      },
+      "test": {
+        "nmse": 0.0,
+        "centered_nmse": 0.0,
+        "cosine": 1.0,
+        "centered_cosine": 1.0,
+        "centered_nmse_ci95": [
+          0.0,
+          0.0
+        ],
+        "cosine_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "width": 768
+    },
+    {
+      "name": "weight_svd_r16",
+      "category": "weight_svd",
+      "parameters": 55824,
+      "validation": {
+        "nmse": 0.43652713935808446,
+        "centered_nmse": 1.8705162552756793,
+        "cosine": 0.7462359666824341,
+        "centered_cosine": 0.07362759113311768
+      },
+      "test": {
+        "nmse": 0.4265068966645202,
+        "centered_nmse": 1.743679824851169,
+        "cosine": 0.7501721382141113,
+        "centered_cosine": 0.10548693686723709,
+        "centered_nmse_ci95": [
+          1.5211522795149568,
+          1.9220847027639647
+        ],
+        "cosine_ci95": [
+          0.7445053443312645,
+          0.7568283975124359
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 16,
+      "fit": "pretrained weight SVD; no images",
+      "orthogonality_max_abs_error": 4.172325134277344e-07
+    },
+    {
+      "name": "weight_svd_r32",
+      "category": "weight_svd",
+      "parameters": 109088,
+      "validation": {
+        "nmse": 0.3629120430985158,
+        "centered_nmse": 1.555075995616926,
+        "cosine": 0.7909994721412659,
+        "centered_cosine": 0.16849678754806519
+      },
+      "test": {
+        "nmse": 0.3552421582435072,
+        "centered_nmse": 1.4523295850782387,
+        "cosine": 0.7934228181838989,
+        "centered_cosine": 0.1996251344680786,
+        "centered_nmse_ci95": [
+          1.268700205557687,
+          1.5957346110753616
+        ],
+        "cosine_ci95": [
+          0.7883605837821961,
+          0.798919939994812
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 32,
+      "fit": "pretrained weight SVD; no images",
+      "orthogonality_max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "name": "weight_svd_r64",
+      "category": "weight_svd",
+      "parameters": 215616,
+      "validation": {
+        "nmse": 0.24960692603351636,
+        "centered_nmse": 1.0695642274651156,
+        "cosine": 0.8519477844238281,
+        "centered_cosine": 0.31345975399017334
+      },
+      "test": {
+        "nmse": 0.24626901366040455,
+        "centered_nmse": 1.0068168040513799,
+        "cosine": 0.8528742790222168,
+        "centered_cosine": 0.3321409225463867,
+        "centered_nmse_ci95": [
+          0.886008112015104,
+          1.1022098611830609
+        ],
+        "cosine_ci95": [
+          0.8491412997245789,
+          0.8564735442399979
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 64,
+      "fit": "pretrained weight SVD; no images",
+      "orthogonality_max_abs_error": 1.7881393432617188e-07
+    },
+    {
+      "name": "weight_svd_r128",
+      "category": "weight_svd",
+      "parameters": 428672,
+      "validation": {
+        "nmse": 0.16671285088376903,
+        "centered_nmse": 0.7143635971866525,
+        "cosine": 0.9037894010543823,
+        "centered_cosine": 0.4858841001987457
+      },
+      "test": {
+        "nmse": 0.1647606347783173,
+        "centered_nmse": 0.6735876888260467,
+        "cosine": 0.9040813446044922,
+        "centered_cosine": 0.49615415930747986,
+        "centered_nmse_ci95": [
+          0.5932603982371679,
+          0.7377264644382143
+        ],
+        "cosine_ci95": [
+          0.9013210967183113,
+          0.906558096408844
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 128,
+      "fit": "pretrained weight SVD; no images",
+      "orthogonality_max_abs_error": 2.980232238769531e-07
+    },
+    {
+      "name": "weight_svd_r256",
+      "category": "weight_svd",
+      "parameters": 854784,
+      "validation": {
+        "nmse": 0.08921421798719337,
+        "centered_nmse": 0.38228240560746374,
+        "cosine": 0.9497482776641846,
+        "centered_cosine": 0.6839269995689392
+      },
+      "test": {
+        "nmse": 0.08800590593186726,
+        "centered_nmse": 0.35979282830178944,
+        "cosine": 0.9499403238296509,
+        "centered_cosine": 0.6906242370605469,
+        "centered_nmse_ci95": [
+          0.3181748804477857,
+          0.3922389832399616
+        ],
+        "cosine_ci95": [
+          0.9483813673257828,
+          0.9513749092817306
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 256,
+      "fit": "pretrained weight SVD; no images",
+      "orthogonality_max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "name": "weight_svd_r384",
+      "category": "weight_svd",
+      "parameters": 1280896,
+      "validation": {
+        "nmse": 0.04891090876291361,
+        "centered_nmse": 0.20958295980375957,
+        "cosine": 0.9728690385818481,
+        "centered_cosine": 0.8054738640785217
+      },
+      "test": {
+        "nmse": 0.048545592482680595,
+        "centered_nmse": 0.19846799866422496,
+        "cosine": 0.9728127717971802,
+        "centered_cosine": 0.8072676658630371,
+        "centered_nmse_ci95": [
+          0.1752658897720229,
+          0.21663303722231383
+        ],
+        "cosine_ci95": [
+          0.972013820707798,
+          0.9735670551657677
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 384,
+      "fit": "pretrained weight SVD; no images",
+      "orthogonality_max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "name": "weight_svd_r512",
+      "category": "weight_svd",
+      "parameters": 1707008,
+      "validation": {
+        "nmse": 0.022649656543322256,
+        "centered_nmse": 0.09705364665985183,
+        "cosine": 0.9875590801239014,
+        "centered_cosine": 0.8985280990600586
+      },
+      "test": {
+        "nmse": 0.0226432150165921,
+        "centered_nmse": 0.09257181420270126,
+        "cosine": 0.9874522686004639,
+        "centered_cosine": 0.8999232053756714,
+        "centered_nmse_ci95": [
+          0.08213670844479867,
+          0.1006365954482089
+        ],
+        "cosine_ci95": [
+          0.9870610103011132,
+          0.987817907333374
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 512,
+      "fit": "pretrained weight SVD; no images",
+      "orthogonality_max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "name": "weight_svd_r768",
+      "category": "weight_svd",
+      "parameters": 2559232,
+      "validation": {
+        "nmse": 1.3770962594450794e-13,
+        "centered_nmse": 5.900849468739109e-13,
+        "cosine": 1.0,
+        "centered_cosine": 1.0
+      },
+      "test": {
+        "nmse": 1.3758965149693402e-13,
+        "centered_nmse": 5.625050879592608e-13,
+        "cosine": 1.0,
+        "centered_cosine": 1.0,
+        "centered_nmse_ci95": [
+          5.018011656191998e-13,
+          6.14297434485223e-13
+        ],
+        "cosine_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "rank": 768,
+      "fit": "pretrained weight SVD; no images",
+      "orthogonality_max_abs_error": 5.960464477539062e-07
+    },
+    {
+      "name": "unscaled_orthogonal_r128",
+      "category": "negative_control",
+      "parameters": 428672,
+      "validation": {
+        "nmse": 0.38287709282717625,
+        "centered_nmse": 1.6406261176775212,
+        "cosine": 0.7984753847122192,
+        "centered_cosine": 0.21799060702323914
+      },
+      "test": {
+        "nmse": 0.3867919485770401,
+        "centered_nmse": 1.581313977389572,
+        "cosine": 0.7963559627532959,
+        "centered_cosine": 0.22239728271961212,
+        "centered_nmse_ci95": [
+          1.4383012437154943,
+          1.705643394099724
+        ],
+        "cosine_ci95": [
+          0.7924815431237221,
+          0.7997563317418098
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 128,
+      "orthogonality_max_abs_error": 2.980232238769531e-07
+    },
+    {
+      "name": "calibrated_svd_r16",
+      "category": "calibrated_svd",
+      "parameters": 55824,
+      "validation": {
+        "nmse": 0.19444012566033458,
+        "centered_nmse": 0.8331748084674172,
+        "cosine": 0.8820706605911255,
+        "centered_cosine": 0.32917311787605286
+      },
+      "test": {
+        "nmse": 0.2038079166779489,
+        "centered_nmse": 0.8332239296374552,
+        "cosine": 0.8762674331665039,
+        "centered_cosine": 0.3288919925689697,
+        "centered_nmse_ci95": [
+          0.8156071312938789,
+          0.849860391413133
+        ],
+        "cosine_ci95": [
+          0.8642678767442703,
+          0.8854740008711814
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 16,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06,
+      "orthogonality_max_abs_error": 3.5762786865234375e-07
+    },
+    {
+      "name": "calibrated_svd_r32",
+      "category": "calibrated_svd",
+      "parameters": 109088,
+      "validation": {
+        "nmse": 0.1482710808327331,
+        "centered_nmse": 0.6353407196921514,
+        "cosine": 0.9109400510787964,
+        "centered_cosine": 0.5331533551216125
+      },
+      "test": {
+        "nmse": 0.15385518791751582,
+        "centered_nmse": 0.6290031631809123,
+        "cosine": 0.9076063632965088,
+        "centered_cosine": 0.5325744152069092,
+        "centered_nmse_ci95": [
+          0.6155083341408717,
+          0.6433109229148641
+        ],
+        "cosine_ci95": [
+          0.8972368195652962,
+          0.9158700242638588
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 32,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06,
+      "orthogonality_max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "name": "calibrated_svd_r64",
+      "category": "calibrated_svd",
+      "parameters": 215616,
+      "validation": {
+        "nmse": 0.10917317075077754,
+        "centered_nmse": 0.46780640220813974,
+        "cosine": 0.935309886932373,
+        "centered_cosine": 0.6874494552612305
+      },
+      "test": {
+        "nmse": 0.11412136117532277,
+        "centered_nmse": 0.4665601344835587,
+        "cosine": 0.9324334859848022,
+        "centered_cosine": 0.6850790977478027,
+        "centered_nmse_ci95": [
+          0.45246466063444885,
+          0.4808991482939209
+        ],
+        "cosine_ci95": [
+          0.9239958420395851,
+          0.9392885699868202
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 64,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06,
+      "orthogonality_max_abs_error": 1.5599653124809265e-07
+    },
+    {
+      "name": "calibrated_svd_r128",
+      "category": "calibrated_svd",
+      "parameters": 428672,
+      "validation": {
+        "nmse": 0.07320863456754731,
+        "centered_nmse": 0.3136985736705907,
+        "cosine": 0.9570663571357727,
+        "centered_cosine": 0.8043288588523865
+      },
+      "test": {
+        "nmse": 0.07466107305097021,
+        "centered_nmse": 0.30523540838101937,
+        "cosine": 0.9564512968063354,
+        "centered_cosine": 0.8077369928359985,
+        "centered_nmse_ci95": [
+          0.29051236964517807,
+          0.3191277827756535
+        ],
+        "cosine_ci95": [
+          0.9499714702367783,
+          0.9615821957588195
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 128,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06,
+      "orthogonality_max_abs_error": 2.384185791015625e-07
+    },
+    {
+      "name": "calibrated_svd_r256",
+      "category": "calibrated_svd",
+      "parameters": 854784,
+      "validation": {
+        "nmse": 0.03923486013313573,
+        "centered_nmse": 0.1681211476574347,
+        "cosine": 0.977245032787323,
+        "centered_cosine": 0.9016509056091309
+      },
+      "test": {
+        "nmse": 0.039045073943189984,
+        "centered_nmse": 0.1596272140661635,
+        "cosine": 0.977471113204956,
+        "centered_cosine": 0.9055283069610596,
+        "centered_nmse_ci95": [
+          0.1492287963936361,
+          0.16915338886160322
+        ],
+        "cosine_ci95": [
+          0.9736864387989044,
+          0.9804936572909355
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 256,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06,
+      "orthogonality_max_abs_error": 3.5762786865234375e-07
+    },
+    {
+      "name": "calibrated_svd_r384",
+      "category": "calibrated_svd",
+      "parameters": 1280896,
+      "validation": {
+        "nmse": 0.02143746577308069,
+        "centered_nmse": 0.09185941625400296,
+        "cosine": 0.9876476526260376,
+        "centered_cosine": 0.9485389590263367
+      },
+      "test": {
+        "nmse": 0.020709184290858156,
+        "centered_nmse": 0.0846649541179577,
+        "cosine": 0.9881362915039062,
+        "centered_cosine": 0.951377272605896,
+        "centered_nmse_ci95": [
+          0.07861870447597903,
+          0.09030453104079905
+        ],
+        "cosine_ci95": [
+          0.9860454618930816,
+          0.989784486591816
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 384,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06,
+      "orthogonality_max_abs_error": 5.960464477539062e-07
+    },
+    {
+      "name": "calibrated_svd_r512",
+      "category": "calibrated_svd",
+      "parameters": 1707008,
+      "validation": {
+        "nmse": 0.010466617225849694,
+        "centered_nmse": 0.04484939398611003,
+        "cosine": 0.9939940571784973,
+        "centered_cosine": 0.9755288362503052
+      },
+      "test": {
+        "nmse": 0.010093876194439293,
+        "centered_nmse": 0.041266597122891074,
+        "cosine": 0.9942357540130615,
+        "centered_cosine": 0.9771186113357544,
+        "centered_nmse_ci95": [
+          0.03806859046071681,
+          0.04424201900486907
+        ],
+        "cosine_ci95": [
+          0.9931663244962692,
+          0.9950795888900756
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "rank": 512,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06,
+      "orthogonality_max_abs_error": 7.152557373046875e-07
+    },
+    {
+      "name": "calibrated_svd_r768",
+      "category": "calibrated_svd",
+      "parameters": 2555903,
+      "validation": {
+        "nmse": 1.1097703974219533e-11,
+        "centered_nmse": 4.7553597035319587e-11,
+        "cosine": 1.0,
+        "centered_cosine": 1.0
+      },
+      "test": {
+        "nmse": 1.0365662317730772e-11,
+        "centered_nmse": 4.237773502843034e-11,
+        "cosine": 1.0,
+        "centered_cosine": 1.0,
+        "centered_nmse_ci95": [
+          3.839792187414092e-11,
+          4.637133111671726e-11
+        ],
+        "cosine_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "rank": 768,
+      "fit": "training-input covariance and pretrained weight",
+      "covariance_supported_rank": 767,
+      "covariance_cutoff": 1.044710203418772e-06,
+      "orthogonality_max_abs_error": 5.364418029785156e-07
+    },
+    {
+      "name": "linear_ridge",
+      "category": "closed_form_linear",
+      "parameters": 1968640,
+      "validation": {
+        "nmse": 1.2959316945862587e-10,
+        "centered_nmse": 5.553059780006232e-10,
+        "cosine": 1.0,
+        "centered_cosine": 1.0
+      },
+      "test": {
+        "nmse": 1.1572332710570119e-10,
+        "centered_nmse": 4.731094205437486e-10,
+        "cosine": 1.0,
+        "centered_cosine": 1.0,
+        "centered_nmse_ci95": [
+          3.946895296981033e-10,
+          5.699075579666633e-10
+        ],
+        "cosine_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "regularization": 1e-06
+    },
+    {
+      "name": "linear_adam_s11",
+      "category": "gradient_fit",
+      "parameters": 1968640,
+      "validation": {
+        "nmse": 7.251048471118713e-05,
+        "centered_nmse": 0.0003107070055933792,
+        "cosine": 0.9999642372131348,
+        "centered_cosine": 0.999527096748352
+      },
+      "test": {
+        "nmse": 7.401340836784996e-05,
+        "centered_nmse": 0.00030258757349239934,
+        "cosine": 0.999963641166687,
+        "centered_cosine": 0.9995622634887695,
+        "centered_nmse_ci95": [
+          0.0002869032443912644,
+          0.00032037806159377523
+        ],
+        "cosine_ci95": [
+          0.9999594688415527,
+          0.999967098236084
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "linear_adam",
+      "seed": 11,
+      "learning_rate": 0.003,
+      "best_epoch": 112,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "linear_adam_s29",
+      "category": "gradient_fit",
+      "parameters": 1968640,
+      "validation": {
+        "nmse": 0.00010952833026456541,
+        "centered_nmse": 0.00046932825866071435,
+        "cosine": 0.9999467134475708,
+        "centered_cosine": 0.9990667104721069
+      },
+      "test": {
+        "nmse": 0.00011324000096689648,
+        "centered_nmse": 0.0004629568867380284,
+        "cosine": 0.9999452829360962,
+        "centered_cosine": 0.9990912675857544,
+        "centered_nmse_ci95": [
+          0.0004377554327007415,
+          0.0004911445670567903
+        ],
+        "cosine_ci95": [
+          0.9999417066574097,
+          0.9999482050538063
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "linear_adam",
+      "seed": 29,
+      "learning_rate": 0.003,
+      "best_epoch": 114,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "linear_adam_s47",
+      "category": "gradient_fit",
+      "parameters": 1968640,
+      "validation": {
+        "nmse": 0.00012851791670482146,
+        "centered_nmse": 0.0005506985261993933,
+        "cosine": 0.9999372363090515,
+        "centered_cosine": 0.9990143775939941
+      },
+      "test": {
+        "nmse": 0.00013054623661603972,
+        "centered_nmse": 0.0005337096323126615,
+        "cosine": 0.9999366998672485,
+        "centered_cosine": 0.9990582466125488,
+        "centered_nmse_ci95": [
+          0.0005124058827948432,
+          0.000556912183697745
+        ],
+        "cosine_ci95": [
+          0.9999300241470337,
+          0.9999423027038574
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "linear_adam",
+      "seed": 47,
+      "learning_rate": 0.003,
+      "best_epoch": 102,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "gelu_w256_s11",
+      "category": "gradient_fit",
+      "parameters": 854784,
+      "validation": {
+        "nmse": 0.04429827707631743,
+        "centered_nmse": 0.1898178598329643,
+        "cosine": 0.9744173288345337,
+        "centered_cosine": 0.8741891384124756
+      },
+      "test": {
+        "nmse": 0.04484581842123067,
+        "centered_nmse": 0.18334228454820617,
+        "cosine": 0.9744148254394531,
+        "centered_cosine": 0.8788944482803345,
+        "centered_nmse_ci95": [
+          0.17002333390315705,
+          0.19665593839514092
+        ],
+        "cosine_ci95": [
+          0.9699080914258957,
+          0.9779727533459663
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "architecture": "gelu_w256",
+      "seed": 11,
+      "learning_rate": 0.001,
+      "best_epoch": 145,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "gelu_w256_s29",
+      "category": "gradient_fit",
+      "parameters": 854784,
+      "validation": {
+        "nmse": 0.04455422945678532,
+        "centered_nmse": 0.19091461429580414,
+        "cosine": 0.9742520451545715,
+        "centered_cosine": 0.8731762766838074
+      },
+      "test": {
+        "nmse": 0.04509819555625832,
+        "centered_nmse": 0.18437407306567904,
+        "cosine": 0.9743309617042542,
+        "centered_cosine": 0.8784888982772827,
+        "centered_nmse_ci95": [
+          0.17063040558331524,
+          0.19853246230709826
+        ],
+        "cosine_ci95": [
+          0.9698653608560562,
+          0.9778862774372101
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "architecture": "gelu_w256",
+      "seed": 29,
+      "learning_rate": 0.001,
+      "best_epoch": 147,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "gelu_w256_s47",
+      "category": "gradient_fit",
+      "parameters": 854784,
+      "validation": {
+        "nmse": 0.04412561910062709,
+        "centered_nmse": 0.1890780214105315,
+        "cosine": 0.9745347499847412,
+        "centered_cosine": 0.8759422302246094
+      },
+      "test": {
+        "nmse": 0.04468221445538722,
+        "centered_nmse": 0.18267342564642092,
+        "cosine": 0.9745703339576721,
+        "centered_cosine": 0.8804857134819031,
+        "centered_nmse_ci95": [
+          0.1689450049951332,
+          0.19665223292847642
+        ],
+        "cosine_ci95": [
+          0.9701501190662384,
+          0.9781042605638504
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "architecture": "gelu_w256",
+      "seed": 47,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "glu_w256_s11",
+      "category": "gradient_fit",
+      "parameters": 1051648,
+      "validation": {
+        "nmse": 0.04082248093090013,
+        "centered_nmse": 0.17492409354941055,
+        "cosine": 0.9764002561569214,
+        "centered_cosine": 0.8923262357711792
+      },
+      "test": {
+        "nmse": 0.040991316630998434,
+        "centered_nmse": 0.16758400007721144,
+        "cosine": 0.9765001535415649,
+        "centered_cosine": 0.8965622782707214,
+        "centered_nmse_ci95": [
+          0.155855445888091,
+          0.17855281627110975
+        ],
+        "cosine_ci95": [
+          0.9724398478865623,
+          0.9797114148736
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "architecture": "glu_w256",
+      "seed": 11,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "glu_w256_s29",
+      "category": "gradient_fit",
+      "parameters": 1051648,
+      "validation": {
+        "nmse": 0.04092694507377313,
+        "centered_nmse": 0.1753717217945289,
+        "cosine": 0.9763196706771851,
+        "centered_cosine": 0.8931133151054382
+      },
+      "test": {
+        "nmse": 0.041032426430727104,
+        "centered_nmse": 0.16775206846942534,
+        "cosine": 0.9764754772186279,
+        "centered_cosine": 0.8971481323242188,
+        "centered_nmse_ci95": [
+          0.1560559491804395,
+          0.17869161848392673
+        ],
+        "cosine_ci95": [
+          0.9723965257406235,
+          0.979695887863636
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "architecture": "glu_w256",
+      "seed": 29,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "glu_w256_s47",
+      "category": "gradient_fit",
+      "parameters": 1051648,
+      "validation": {
+        "nmse": 0.040825008601962184,
+        "centered_nmse": 0.17493492460522192,
+        "cosine": 0.9763774871826172,
+        "centered_cosine": 0.8931562900543213
+      },
+      "test": {
+        "nmse": 0.04079628592072761,
+        "centered_nmse": 0.16678665982929247,
+        "cosine": 0.9765951633453369,
+        "centered_cosine": 0.8975621461868286,
+        "centered_nmse_ci95": [
+          0.1553151234053983,
+          0.17757634862406604
+        ],
+        "cosine_ci95": [
+          0.972594341635704,
+          0.9797918990254402
+        ]
+      },
+      "validation_fidelity_pass": false,
+      "test_fidelity_pass": false,
+      "architecture": "glu_w256",
+      "seed": 47,
+      "learning_rate": 0.001,
+      "best_epoch": 148,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "gelu_w1024_s11",
+      "category": "gradient_fit",
+      "parameters": 3411456,
+      "validation": {
+        "nmse": 0.007445941739866722,
+        "centered_nmse": 0.031905817083302576,
+        "cosine": 0.9959759712219238,
+        "centered_cosine": 0.9735122323036194
+      },
+      "test": {
+        "nmse": 0.008300089543104175,
+        "centered_nmse": 0.033933094151471076,
+        "cosine": 0.9957947134971619,
+        "centered_cosine": 0.9747204780578613,
+        "centered_nmse_ci95": [
+          0.02764355175886249,
+          0.042593489376900065
+        ],
+        "cosine_ci95": [
+          0.9946220263838768,
+          0.9966440916061401
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "gelu_w1024",
+      "seed": 11,
+      "learning_rate": 0.001,
+      "best_epoch": 148,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "gelu_w1024_s29",
+      "category": "gradient_fit",
+      "parameters": 3411456,
+      "validation": {
+        "nmse": 0.007290720207723682,
+        "centered_nmse": 0.03124069372013825,
+        "cosine": 0.9960198402404785,
+        "centered_cosine": 0.9736507534980774
+      },
+      "test": {
+        "nmse": 0.008166890323097774,
+        "centered_nmse": 0.03338853837892102,
+        "cosine": 0.9958591461181641,
+        "centered_cosine": 0.9750600457191467,
+        "centered_nmse_ci95": [
+          0.0268844742316974,
+          0.04230364089431125
+        ],
+        "cosine_ci95": [
+          0.9946547687053681,
+          0.9967274159193039
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "gelu_w1024",
+      "seed": 29,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "gelu_w1024_s47",
+      "category": "gradient_fit",
+      "parameters": 3411456,
+      "validation": {
+        "nmse": 0.0073678261431106415,
+        "centered_nmse": 0.031571092205170896,
+        "cosine": 0.996005117893219,
+        "centered_cosine": 0.9737249612808228
+      },
+      "test": {
+        "nmse": 0.008214670306092273,
+        "centered_nmse": 0.033583876351251096,
+        "cosine": 0.9958622455596924,
+        "centered_cosine": 0.9749175310134888,
+        "centered_nmse_ci95": [
+          0.027050702684690203,
+          0.04253900958046094
+        ],
+        "cosine_ci95": [
+          0.994659149646759,
+          0.9967273697257042
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "gelu_w1024",
+      "seed": 47,
+      "learning_rate": 0.001,
+      "best_epoch": 148,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "glu_w1024_s11",
+      "category": "gradient_fit",
+      "parameters": 4198912,
+      "validation": {
+        "nmse": 0.0027597941352683016,
+        "centered_nmse": 0.011825701831104813,
+        "cosine": 0.9985562562942505,
+        "centered_cosine": 0.9859241843223572
+      },
+      "test": {
+        "nmse": 0.0033197496445096825,
+        "centered_nmse": 0.013572067706191227,
+        "cosine": 0.9984474182128906,
+        "centered_cosine": 0.9866024255752563,
+        "centered_nmse_ci95": [
+          0.01042104989724309,
+          0.01819152807109553
+        ],
+        "cosine_ci95": [
+          0.9979607924818993,
+          0.9987834170460701
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "glu_w1024",
+      "seed": 11,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "glu_w1024_s29",
+      "category": "gradient_fit",
+      "parameters": 4198912,
+      "validation": {
+        "nmse": 0.002694818312325457,
+        "centered_nmse": 0.01154728080740116,
+        "cosine": 0.9985970258712769,
+        "centered_cosine": 0.9865262508392334
+      },
+      "test": {
+        "nmse": 0.003345612307624831,
+        "centered_nmse": 0.013677801527246597,
+        "cosine": 0.9984767436981201,
+        "centered_cosine": 0.987258791923523,
+        "centered_nmse_ci95": [
+          0.010126507120710936,
+          0.018922321531427064
+        ],
+        "cosine_ci95": [
+          0.9979711145162582,
+          0.9988209038972855
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "glu_w1024",
+      "seed": 29,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    },
+    {
+      "name": "glu_w1024_s47",
+      "category": "gradient_fit",
+      "parameters": 4198912,
+      "validation": {
+        "nmse": 0.0026446664811798147,
+        "centered_nmse": 0.011332380502399016,
+        "cosine": 0.9986177682876587,
+        "centered_cosine": 0.9869214296340942
+      },
+      "test": {
+        "nmse": 0.003265242945124696,
+        "centered_nmse": 0.013349229030474372,
+        "cosine": 0.9984904527664185,
+        "centered_cosine": 0.9875130653381348,
+        "centered_nmse_ci95": [
+          0.010032351842644456,
+          0.01821722165702061
+        ],
+        "cosine_ci95": [
+          0.997995512187481,
+          0.998833779990673
+        ]
+      },
+      "validation_fidelity_pass": true,
+      "test_fidelity_pass": true,
+      "architecture": "glu_w1024",
+      "seed": 47,
+      "learning_rate": 0.001,
+      "best_epoch": 149,
+      "fit": "random initialization; bridge-only MSE distillation"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "investigated_real_qformer_to_llm_input_space": true,
+  "compared_linear_gelu_glu_rank_constrained_orthogonal_factors": true,
+  "rank_selected_using": "validation images only",
+  "selected": {
+    "name": "calibrated_svd_r768",
+    "category": "calibrated_svd",
+    "parameters": 2555903,
+    "validation": {
+      "nmse": 1.1097703974219533e-11,
+      "centered_nmse": 4.7553597035319587e-11,
+      "cosine": 1.0,
+      "centered_cosine": 1.0
+    },
+    "test": {
+      "nmse": 1.0365662317730772e-11,
+      "centered_nmse": 4.237773502843034e-11,
+      "cosine": 1.0,
+      "centered_cosine": 1.0,
+      "centered_nmse_ci95": [
+        3.839792187414092e-11,
+        4.637133111671726e-11
+      ],
+      "cosine_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "validation_fidelity_pass": true,
+    "test_fidelity_pass": true,
+    "rank": 768,
+    "fit": "training-input covariance and pretrained weight",
+    "covariance_supported_rank": 767,
+    "covariance_cutoff": 1.044710203418772e-06,
+    "orthogonality_max_abs_error": 5.364418029785156e-07
+  },
+  "preserved_fidelity_conservative_test": true,
+  "scope": "Frozen pretrained bridge output reconstruction on a small real-image COCO subset; not downstream semantic alignment or task quality.",
+  "strict_orthogonal_isometry_claim_verified": false,
+  "backbone_training": false,
+  "llm_loaded_or_evaluated": false,
+  "warning": "Analytic low-rank compression accesses pretrained weights; random MLP fits use a finite optimization budget. This does not prove universal architecture superiority."
+}
