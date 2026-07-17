@@ -1,0 +1,10 @@
+{
+  "purpose": "Separate follow-up after the initial coarse rank grid placed the fidelity boundary between 512 and near-full rank. Initial test results are exploratory context, not new confirmatory evidence.",
+  "ranks": [544, 576, 608, 640, 672, 704, 736],
+  "selection": "Smallest calibrated rank passing original validation cosine/NMSE criteria and validation image-bootstrap centered-NMSE upper 95% bound <= 0.04.",
+  "fresh_image_count": 64,
+  "fresh_sampling_seed": 2027,
+  "bootstrap_repetitions": 2000,
+  "fidelity": {"minimum_cosine": 0.99, "maximum_nmse": 0.01, "maximum_centered_nmse": 0.04},
+  "note": "Use the original training and validation images only for fitting and rank selection. The 64 follow-up images exclude all 160 original images and are used only after rank selection is persisted. No retraining of MLPs or BLIP-2."
+}
