@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "unit_tests": 22,
+  "original_saved_bridges_replayed": 38,
+  "fresh_images_verified_disjoint": 64,
+  "total_distinct_images": 224,
+  "fresh_checkpoint_metrics_and_bootstrap_replayed": true,
+  "rank_selection_rule_verified": true,
+  "primary_source_integrity": true,
+  "followup_source_integrity": true,
+  "final_verdict_sha256": "f653d9484a773841bb969afca81b2977a2e1b94d6bf5f895d66ef6590d0730cc",
+  "report_sha256": "1a95c6c1f2020e8eb3755ff4790e356b9707904fa37332658f5bf9d133a88e75",
+  "source_sha256": "7d61793fd5575c9442d5ab4a0d048401f0dcdab350574f82564c5183c8b12b9a"
+}

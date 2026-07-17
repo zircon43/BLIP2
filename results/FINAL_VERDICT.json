@@ -1,0 +1,37 @@
+{
+  "claim_1_real_qformer_to_llm_input_projection_investigated": true,
+  "claim_2_linear_gelu_glu_orthogonal_factor_bridges_compared": true,
+  "claim_3_fidelity_preserved_with_fewer_parameters_than_dense_mlps": true,
+  "selected_rank": 544,
+  "input_dimension": 768,
+  "output_dimension": 2560,
+  "deployed_parameters": 1813536,
+  "parameter_reductions": {
+    "linear": 0.07878738621586479,
+    "gelu_w1024": 0.4683982440342188,
+    "glu_w1024": 0.5680938300207292
+  },
+  "fresh_heldout_metrics": {
+    "nmse": 0.007776495129268762,
+    "centered_nmse": 0.03323927444608006,
+    "cosine": 0.9955322742462158,
+    "centered_cosine": 0.9810631275177002,
+    "centered_nmse_ci95": [
+      0.03128319960885008,
+      0.035171867234957216
+    ],
+    "cosine_ci95": [
+      0.9951731383800506,
+      0.995875035226345
+    ]
+  },
+  "new_test_images": 64,
+  "original_images": 160,
+  "original_test_images": 32,
+  "scope": "Reconstruction of frozen pretrained bridge outputs on one small COCO cohort; orthonormal factors with retained singular scales.",
+  "downstream_captioning_vqa_or_semantic_alignment_verified": false,
+  "universal_superiority_over_linear_or_mlps_claimed": false,
+  "original_grid_qualification": "Rank 512 narrowly failed original thresholds; the coarse grid selected near-full rank. Follow-up refinement is separate and tested on 64 fresh images.",
+  "followup_results_sha256": "cc63ec1d74c9b809da3dab980c630fa3ba867bb4b208f12f9c3bcb9c8c8e5919",
+  "base_artifact_verification_sha256": "eb0368e376057b1ba170f92277f0c377f3a703c771f4a5d3905e86eed527bf77"
+}

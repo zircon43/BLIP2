@@ -1,0 +1,179 @@
+{
+  "config": {
+    "purpose": "Separate follow-up after the initial coarse rank grid placed the fidelity boundary between 512 and near-full rank. Initial test results are exploratory context, not new confirmatory evidence.",
+    "ranks": [
+      544,
+      576,
+      608,
+      640,
+      672,
+      704,
+      736
+    ],
+    "selection": "Smallest calibrated rank passing original validation cosine/NMSE criteria and validation image-bootstrap centered-NMSE upper 95% bound <= 0.04.",
+    "fresh_image_count": 64,
+    "fresh_sampling_seed": 2027,
+    "bootstrap_repetitions": 2000,
+    "fidelity": {
+      "minimum_cosine": 0.99,
+      "maximum_nmse": 0.01,
+      "maximum_centered_nmse": 0.04
+    },
+    "note": "Use the original training and validation images only for fitting and rank selection. The 64 follow-up images exclude all 160 original images and are used only after rank selection is persisted. No retraining of MLPs or BLIP-2."
+  },
+  "config_sha256": "acb11787f873f33a85840b2b61a322bc899dca8d038242753be231d32ea8061c",
+  "selection_uses_original_test": false,
+  "fresh_test_evaluated": false,
+  "candidates": [
+    {
+      "rank": 544,
+      "actual_factor_rank": 544,
+      "parameters": 1813536,
+      "validation": {
+        "nmse": 0.008413837877962073,
+        "centered_nmse": 0.03605324641012109,
+        "cosine": 0.9951808452606201,
+        "centered_cosine": 0.9804695844650269,
+        "centered_nmse_ci95": [
+          0.03331185632371469,
+          0.038635109542444875
+        ],
+        "cosine_ci95": [
+          0.9946553587913514,
+          0.9956971019506454
+        ]
+      },
+      "validation_pass": true,
+      "orthogonality_max_abs_error": 6.556510925292969e-07
+    },
+    {
+      "rank": 576,
+      "actual_factor_rank": 576,
+      "parameters": 1920064,
+      "validation": {
+        "nmse": 0.006615942486978056,
+        "centered_nmse": 0.028349275108208158,
+        "cosine": 0.9962107539176941,
+        "centered_cosine": 0.9847409725189209,
+        "centered_nmse_ci95": [
+          0.026213220696201363,
+          0.030287186431492728
+        ],
+        "cosine_ci95": [
+          0.9958050876855851,
+          0.9966092988848686
+        ]
+      },
+      "validation_pass": true,
+      "orthogonality_max_abs_error": 5.960464477539062e-07
+    },
+    {
+      "rank": 608,
+      "actual_factor_rank": 608,
+      "parameters": 2026592,
+      "validation": {
+        "nmse": 0.0050235903970076694,
+        "centered_nmse": 0.021526055656625517,
+        "cosine": 0.9971262216567993,
+        "centered_cosine": 0.9884520173072815,
+        "centered_nmse_ci95": [
+          0.019936007233217586,
+          0.023010421887397523
+        ],
+        "cosine_ci95": [
+          0.9968126893043519,
+          0.9974267065525055
+        ]
+      },
+      "validation_pass": true,
+      "orthogonality_max_abs_error": 1.1324882507324219e-06
+    },
+    {
+      "rank": 640,
+      "actual_factor_rank": 640,
+      "parameters": 2133120,
+      "validation": {
+        "nmse": 0.003652582332676815,
+        "centered_nmse": 0.01565129406856937,
+        "cosine": 0.9979104995727539,
+        "centered_cosine": 0.9916585683822632,
+        "centered_nmse_ci95": [
+          0.01448094079174116,
+          0.016733505383343696
+        ],
+        "cosine_ci95": [
+          0.9976856663823128,
+          0.9981257110834122
+        ]
+      },
+      "validation_pass": true,
+      "orthogonality_max_abs_error": 7.152557373046875e-07
+    },
+    {
+      "rank": 672,
+      "actual_factor_rank": 672,
+      "parameters": 2239648,
+      "validation": {
+        "nmse": 0.0024362195965102816,
+        "centered_nmse": 0.010439186812977343,
+        "cosine": 0.9986081123352051,
+        "centered_cosine": 0.9944530129432678,
+        "centered_nmse_ci95": [
+          0.009631549551774959,
+          0.011187195400805107
+        ],
+        "cosine_ci95": [
+          0.9984517961740493,
+          0.9987577840685844
+        ]
+      },
+      "validation_pass": true,
+      "orthogonality_max_abs_error": 5.960464477539062e-07
+    },
+    {
+      "rank": 704,
+      "actual_factor_rank": 704,
+      "parameters": 2346176,
+      "validation": {
+        "nmse": 0.001445902286649866,
+        "centered_nmse": 0.006195682895445984,
+        "cosine": 0.9991739392280579,
+        "centered_cosine": 0.9967413544654846,
+        "centered_nmse_ci95": [
+          0.005669447796946806,
+          0.006690137359039733
+        ],
+        "cosine_ci95": [
+          0.9990765959024429,
+          0.9992665246129036
+        ]
+      },
+      "validation_pass": true,
+      "orthogonality_max_abs_error": 8.344650268554688e-07
+    },
+    {
+      "rank": 736,
+      "actual_factor_rank": 736,
+      "parameters": 2452704,
+      "validation": {
+        "nmse": 0.0005625365560076892,
+        "centered_nmse": 0.0024104658733165958,
+        "cosine": 0.9996788501739502,
+        "centered_cosine": 0.9987105131149292,
+        "centered_nmse_ci95": [
+          0.002206038202007015,
+          0.0026146516867845784
+        ],
+        "cosine_ci95": [
+          0.9996407613158226,
+          0.9997143819928169
+        ]
+      },
+      "validation_pass": true,
+      "orthogonality_max_abs_error": 7.152557373046875e-07
+    }
+  ],
+  "selected_rank": 544,
+  "covariance_supported_rank": 767,
+  "covariance_cutoff": 1.044710203418772e-06
+}

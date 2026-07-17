@@ -1,0 +1,25 @@
+Refinement rank 544: validation centered NMSE 0.036053, CI [0.03331185632371469, 0.038635109542444875]
+Refinement rank 576: validation centered NMSE 0.028349, CI [0.026213220696201363, 0.030287186431492728]
+Refinement rank 608: validation centered NMSE 0.021526, CI [0.019936007233217586, 0.023010421887397523]
+Refinement rank 640: validation centered NMSE 0.015651, CI [0.01448094079174116, 0.016733505383343696]
+Refinement rank 672: validation centered NMSE 0.010439, CI [0.009631549551774959, 0.011187195400805107]
+Refinement rank 704: validation centered NMSE 0.006196, CI [0.005669447796946806, 0.006690137359039733]
+Refinement rank 736: validation centered NMSE 0.002410, CI [0.002206038202007015, 0.0026146516867845784]
+Fresh 64-image cohort fixed; loading frozen backbone
+Follow-up encoded 4/64
+Follow-up encoded 8/64
+Follow-up encoded 12/64
+Follow-up encoded 16/64
+Follow-up encoded 20/64
+Follow-up encoded 24/64
+Follow-up encoded 28/64
+Follow-up encoded 32/64
+Follow-up encoded 36/64
+Follow-up encoded 40/64
+Follow-up encoded 44/64
+Follow-up encoded 48/64
+Follow-up encoded 52/64
+Follow-up encoded 56/64
+Follow-up encoded 60/64
+Follow-up encoded 64/64
+FRESH TEST: rank=544 cosine=0.995532 centered NMSE=0.033239 CI=[0.03128319960885008, 0.035171867234957216] PASS=True

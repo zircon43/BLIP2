@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "minimum_cosine": 0.99,
+    "maximum_nmse": 0.01,
+    "maximum_centered_nmse": 0.04
+  },
+  "selection_split": "validation",
+  "selected_name": "calibrated_svd_r768",
+  "selected_rank": 768
+}
